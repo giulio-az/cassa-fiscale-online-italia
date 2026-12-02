@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassa Fiscale Online Italia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an enablement tool for sales, marketing and account managers
+   IDEA the Amenitiz PMS itself: top bar, side navigation, panels, side-panel answers
+   PICTURE each view opens on its working thing: quick-answer buttons, scenario receipts, timeline, FAQ finder
+   COLOUR Amenitiz design system: white and neutral-10 grounds, Primary 60 for action, success/warning for status
+   TYPE Inter only, 12/14/16/20/24/30 scale
+   LAYOUT laptop: top bar + 248px side nav + content; phone: top bar, scrolling tab row, single column */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F5F7,#11161D);--surface:light-dark(#FFFFFF,#19212B);--muted:light-dark(#F9FAFB,#1E2833);
+--ink:light-dark(#1F2733,#EEF2F7);--ink2:light-dark(#455873,#B3BFD1);--ink3:light-dark(#587093,#93A5BE);
+--line:light-dark(#D5DEE9,#2C3948);--p60:light-dark(#2C6CED,#5C8EF1);--p70:light-dark(#1253D3,#8EB0F6);
+--p05:light-dark(#EBF5FF,#16233A);--p10:light-dark(#E1EFFE,#1A2C4A);--p20:light-dark(#C3DDFD,#2A4672);
+--ok:light-dark(#26733C,#66CC83);--okbg:light-dark(#ECF9EF,#14281B);--warn:light-dark(#996000,#FFC666);--warnbg:light-dark(#FFF6E5,#2D2210);
+--bad:light-dark(#A22022,#FF8980);--badbg:light-dark(#FFEDEB,#2E1516);--deep:light-dark(#122C40,#0C1A26);
+--sh:0 1px 3px 0 rgba(31,39,51,.08),0 1px 2px 0 rgba(31,39,51,.04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--p60)}a:hover{color:var(--p70)}
+.ms{font-family:"Material Symbols Outlined";font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";flex:none;width:1em;overflow:hidden;white-space:nowrap}
+html:not(.ic) .ms{visibility:hidden}
+.app{display:grid;grid-template-rows:56px minmax(0,1fr);grid-template-columns:248px minmax(0,1fr);height:100%}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 20px;background:#2C6CED;color:#fff}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.prod{font-size:14px;font-weight:500;opacity:.9;white-space:nowrap}
+.aibtn{margin-left:auto}
+.srch{position:relative;width:min(420px,100%)}
+.srch input{width:100%;height:36px;border-radius:8px;border:0;padding:0 12px 0 36px;font:inherit;font-size:16px;background:rgba(255,255,255,.16);color:#fff}
+.srch input::placeholder{color:rgba(255,255,255,.8)}
+.srch input:focus{outline:none;background:#fff;color:#1F2733;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.srch .ms{position:absolute;left:10px;top:8px;color:inherit;pointer-events:none}
+.srch input:focus+.ms{color:#587093}
+.res{position:absolute;top:44px;right:0;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 24px -4px rgba(31,39,51,.14);z-index:20;padding:6px}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.res button:hover,.res button:focus{background:var(--p05);outline:none}
+.res small{display:block;color:var(--ink3);font-size:12px}
+nav{background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-weight:500;min-height:44px}
+nav a:hover{background:var(--muted);color:var(--ink)}
+nav a[aria-current=page]{background:var(--p10);color:var(--p70)}
+nav .sep{height:1px;background:var(--line);margin:8px 4px}
+nav .int{color:var(--warn)}
+main{overflow:auto;padding:28px clamp(16px,3vw,40px) 48px}
+.view{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{margin:0;font-size:20px;line-height:1.25;font-weight:600}
+h3{margin:0;font-size:16px;font-weight:600}
+p{margin:0}
+.lead{font-size:16px;color:var(--ink2);max-width:760px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--sh)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tile .ms{color:var(--p60);font-size:24px}
+.tile p{color:var(--ink2)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+.b-p{background:var(--p10);color:var(--p70)}.b-ok{background:var(--okbg);color:var(--ok)}.b-w{background:var(--warnbg);color:var(--warn)}
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:8px;padding:12px 16px;font-size:14px}
+.a-i{background:var(--p05);border:1px solid var(--p20)}.a-ok{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}.a-w{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left}
+.btn:hover{border-color:var(--p60);color:var(--p70)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(44,108,237,.35)}
+.btn.pri{background:var(--p60);border-color:var(--p60);color:#fff}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:12px}
+.qgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.qgrid .btn{justify-content:space-between;font-weight:500;min-height:56px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi b{font-size:30px;line-height:1;font-weight:700;color:var(--p60);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--p60);border-color:var(--p60);color:#fff}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.acc .it+.it{border-top:1px solid var(--line)}
+.acc .hd{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;background:none;border:0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;min-height:56px}
+.acc .hd:hover{background:var(--muted)}
+.acc .hd .ms{margin-left:auto;color:var(--ink3);transition:transform .2s}
+.acc .it.open .hd .ms{transform:rotate(180deg)}
+.acc .bd{display:none;padding:0 20px 18px;color:var(--ink2);font-size:14px}
+.acc .it.open .bd{display:flex;flex-direction:column;gap:12px}
+.acc .it.flash{animation:fl 1.2s ease}
+@keyframes fl{0%{background:var(--p10)}100%{background:transparent}}
+.acc .tag{font-size:12px;font-weight:500;color:var(--ink3)}
+.split{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+.list{display:flex;flex-direction:column;gap:6px}
+.list button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+.list button[aria-selected=true]{border-color:var(--p60);background:var(--p05);color:var(--p70)}
+.rcpt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px;display:flex;flex-direction:column;gap:6px;max-width:420px;box-shadow:var(--sh)}
+.rcpt .r{display:flex;justify-content:space-between;gap:12px}
+.rcpt .r span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rcpt .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.rcpt .dim{color:var(--ink3)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps button{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;min-height:88px}
+.steps button[aria-selected=true]{border-color:var(--p60);box-shadow:0 0 0 1px var(--p60)}
+.num{width:28px;height:28px;border-radius:999px;background:var(--p60);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.tl{position:relative;display:flex;flex-direction:column;gap:0;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;padding:0 0 22px}
+.tl .ev::before{content:"";position:absolute;left:-25px;top:4px;width:14px;height:14px;border-radius:999px;background:var(--surface);border:2px solid var(--ink3)}
+.tl .ev.done::before{background:var(--ink3)}
+.tl .ev.now::before{border-color:var(--warn);background:var(--warn)}
+.tl .ev.key::before{border-color:var(--p60);background:var(--p60);width:18px;height:18px;left:-27px;top:2px}
+.tl .d{font-weight:600;font-size:16px;white-space:nowrap}
+.tl .ev.key .d{color:var(--p70);font-size:20px}
+.ck{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:#2C6CED;flex:none}
+.ck input:checked+span{color:var(--ink3);text-decoration:line-through}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;color:var(--ink3);background:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:12px;align-items:center}
+.bar .tr{height:14px;background:var(--muted);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar .fill{height:100%;background:var(--ink3);border-radius:999px}
+.bar.it .fill{background:#CC292B}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.internal{background:var(--deep);color:#fff;border-radius:12px;padding:20px 24px;display:flex;gap:12px;align-items:center}
+.ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2)}
+.aibtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#1253D3;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.aibtn:hover{background:#EBF5FF}
+.ai-only{display:none!important}html.ai .ai-only{display:flex!important}html.ai .aibtn.ai-only{display:inline-flex!important}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--surface);border-left:1px solid var(--line);box-shadow:0 20px 24px -4px rgba(31,39,51,.18);z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1F2733;color:#fff}
+.dh h2{font-size:16px;margin-right:auto}
+.dh button{background:none;border:0;color:#B3BFD1;cursor:pointer;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:inherit}
+.dh button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.m{max-width:92%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:#2C6CED;color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.a ul{margin:6px 0;padding-left:18px}
+.m .tools{margin-top:8px;display:flex;gap:8px}
+.m.err{border-color:var(--bad);background:var(--badbg)}
+.sugg{display:flex;flex-direction:column;gap:8px}
+.sugg button{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.sugg button:hover{border-color:var(--p60);color:var(--p70)}
+.comp{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end;background:var(--surface)}
+.comp textarea{flex:1;min-height:44px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.comp textarea:focus{outline:none;border-color:var(--p60);box-shadow:0 0 0 3px rgba(44,108,237,.25)}
+.comp .btn{min-height:44px}
+.scrim{position:fixed;inset:0;background:rgba(18,44,64,.32);z-index:35;display:none}
+.scrim.on{display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1F2733;color:#fff;padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.note{font-size:12px;color:var(--ink3)}
+@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.top{flex-wrap:wrap;padding:10px 16px;gap:8px 12px}.prod{display:none}.srch{width:100%;margin:0}
+nav{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;gap:4px}
+nav a{flex:none;min-height:40px;padding:8px 12px;white-space:nowrap}nav .sep{display:none}
+h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<span class="logo">amenitiz</span>
+<span class="prod">Cassa Fiscale Online · Italia</span>
+<button class="aibtn ai-only" id="aiopen" type="button"><span class="ms" aria-hidden="true">auto_awesome</span>Chiedi all’AI</button>
+<div class="srch" role="search">
+<input id="q" type="search" placeholder="Cerca: acconto, RT, gratis, POS, fattura…" autocomplete="off" aria-label="Cerca in tutti i contenuti">
+<span class="ms" aria-hidden="true">search</span>
+<div class="res" id="res" hidden></div>
+</div>
+</header>
+<nav id="nav" aria-label="Sezioni"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Assistente AI" aria-hidden="true">
+<div class="dh"><span class="ms" aria-hidden="true" style="color:#8EB0F6">auto_awesome</span><h2>Assistente Cassa Fiscale Online</h2>
+<button type="button" id="ainew" title="Nuova chat" aria-label="Nuova chat"><span class="ms" aria-hidden="true">refresh</span></button>
+<button type="button" id="aiclose" aria-label="Chiudi"><span class="ms" aria-hidden="true">close</span></button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="comp" id="aiform"><textarea id="aiq" rows="1" placeholder="Chiedi qualcosa sul prodotto…" aria-label="Domanda per l’assistente"></textarea>
+<button class="btn pri" id="aisend" type="submit" aria-label="Invia"><span class="ms" aria-hidden="true">send</span></button></form>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const SECTIONS=[
+ {id:"home",ic:"home",t:"Panoramica"},
+ {id:"prodotto",ic:"receipt_long",t:"Il prodotto"},
+ {id:"incassi",ic:"payments",t:"Casi di incasso"},
+ {id:"offerta",ic:"inventory_2",t:"Offerta Italia"},
+ {id:"date",ic:"event",t:"Calendario AdE"},
+ {id:"pos",ic:"contactless",t:"POS e collegamento"},
+ {id:"conformita",ic:"verified_user",t:"Conformità"},
+ {id:"faq",ic:"help",t:"Domande frequenti"},
+ {sep:1},
+ {id:"interno",ic:"lock",t:"Guida interna",int:1},
+ {id:"fonti",ic:"link",t:"Fonti"}];
+
+const CATS=[["norma","Conformità e normativa"],["pos","POS e collegamento"],["attivazione","Attivazione e costi"],["pagamenti","Pagamenti e documenti"],["chiusura","Chiusura giornaliera e commercialista"]];
+const ADE21='<a href="https://www.agenziaentrate.gov.it/portale/documents/20143/8869755/Schema+Provvedimento+comunicazione+dati+Transato_V2+del+21+marzo+2025.pdf/ede0db79-c28a-c839-74b5-06fd189e6344?t=1742573395809">21/03/2025</a>';
+const ADE31='<a href="https://www.agenziaentrate.gov.it/portale/documents/d/guest/provvedimento-del-31-ottobre-2025">31/10/2025</a>';
+const FAQ=[
+ {id:"rt",c:"norma",q:"Devo ancora usare il registratore telematico?",a:"Dal 15 aprile 2027 potrai certificare tutte le vendite (camere, ristorante, bar, extra) con la Cassa Fiscale Online di Amenitiz, senza RT, anche con volumi elevati. Se oggi ne usi uno, puoi continuare a farlo finché non passi ad Amenitiz: ti aiutiamo noi nel passaggio."},
+ {id:"nuovo-canale",c:"norma",q:"Il nuovo canale con software certificato è conforme alla legge?",a:"Sì. Il regime previsto dal D.lgs. 1/2024 consente di trasmettere i corrispettivi con soluzioni software certificate e omologate, gestite da fornitori accreditati dall’Agenzia delle Entrate. Amenitiz trasmette tramite Invopop e il suo partner A-Cube, che seguono questo percorso. Ogni scontrino è inviato all’AdE al momento dell’emissione."},
+ {id:"sistema-conforme",c:"norma",q:"Il mio sistema Amenitiz è conforme alla legge vigente?",a:"Sì. Tutti i sistemi Amenitiz sono conformi in base a quanto stabilito dalla Legge di Bilancio 2025 (art. 1, commi 74 e 77, Legge n. 207/2024) o Articolo 9 e dai Provvedimenti "+ADE21+" e "+ADE31+" dell’Agenzia delle Entrate. La nuova legge non richiede sostituzioni o aggiornamenti: introduce solo un passaggio amministrativo di registrazione (“accreditamento e censimento dispositivi”) da completare sul portale dell’Agenzia delle Entrate."},
+ {id:"quando",c:"norma",q:"Da quando posso usarlo?",a:"Il calendario AdE prevede l’avvio per gli esercenti dal 15 aprile 2027. Ti contatteremo prima dell’attivazione. Nel frattempo, se vendi poco, puoi già usare l’automazione del documento commerciale online e la fattura elettronica via SDI."},
+ {id:"differenza",c:"norma",q:"Qual è la differenza con il documento commerciale online che usate oggi?",a:"Il documento commerciale online passa dal portale dell’AdE ed è adatto solo a chi ha poche vendite. Il nuovo canale è pensato per qualsiasi volume, quindi anche per hotel con ristorante, bar e reception molto attive."},
+ {id:"pos-conforme",c:"pos",q:"Il mio POS Amenitiz è conforme alla normativa vigente?",a:"Amenitiz offre una soluzione semplice e completamente basata su app per aiutarti a rispettare la normativa fiscale italiana, incluse le disposizioni introdotte dalla Legge di Bilancio 2025 (Art. 1, commi 74 e 77, Legge n. 207/2024) oltre all’Articolo 9 e ai provvedimenti dell’Agenzia delle Entrate del "+ADE21+" e del "+ADE31+".<br><br>La normativa prevede che gli esercenti trasmettano i dati degli scontrini all’Agenzia delle Entrate. Con Amenitiz non è necessario acquistare un hardware aggiuntivo, come un registratore fiscale. Il tuo sistema di cassa o POS Amenitiz invia automaticamente i dati delle transazioni all’Agenzia delle Entrate tramite cloud, utilizzando il tuo profilo Amenitiz.<br><br>L’unico passaggio aggiuntivo richiesto è l’accreditamento amministrativo e la registrazione del dispositivo sul portale dell’Agenzia delle Entrate.<br><br>Nota: il POS Solo è conforme solo quando è collegato a uno smartphone o tablet tramite l’app Amenitiz per accettare pagamenti."},
+ {id:"collegamento",c:"pos",q:"Cosa cambia con il collegamento tra POS e registratore?",a:"Dal 2026 tutti gli esercenti che incassano tramite strumenti elettronici devono collegare online i propri dispositivi di pagamento (lettori di carte) e i registratori telematici (RT o casse fiscali). L’obiettivo è creare un ecosistema unico e digitale in cui l’Agenzia delle Entrate possa verificare la corrispondenza tra incassi e corrispettivi memorizzati.<br><br>Il collegamento è virtuale, non fisico, e si effettua accedendo al portale dell’Agenzia delle Entrate “Fatture e Corrispettivi” (detto anche Cassetto Fiscale) nella sezione “Accreditamento e censimento dispositivi”, utilizzando SPID, CIE o CNS."},
+ {id:"collegare-pos",c:"pos",q:"Cosa devo fare per collegare il POS?",a:"Accedi all’area riservata “Fatture e Corrispettivi”, entra in “Accreditamento e censimento dispositivi”, seleziona Stripe come operatore di pagamento e inserisci il codice fiscale di Stripe e l’identificativo del lettore di carte (o Tap to Pay), che trovi nelle impostazioni del dispositivo. Se usi anche un registratore telematico indica la matricola dell’RT (sul retro della stampante, di solito inizia con 99); se usi Cassa Fiscale Online registrati nella “Procedura Web o Documento Commerciale Online”. Trovi la procedura passo passo nella sezione POS e collegamento."},
+ {id:"chi",c:"attivazione",q:"Chi può utilizzare la funzionalità Cassa Fiscale Online?",a:"La funzionalità Cassa Fiscale Online è disponibile per le imprese registrate, comprese le seguenti tipologie:<ul class='ul'><li>Imprenditore individuale</li><li>Libero Professionista</li><li>Agenzia Statale</li><li>S.r.l. – Società a responsabilità limitata</li><li>S.r.l.s. – Società a responsabilità limitata semplificata</li><li>S.r.l. Uni – Società a responsabilità limitata unipersonale</li><li>S.a.s. – Società in accomandita semplice</li><li>S.n.c. – Società in nome collettivo</li><li>S.p.A. – Società per Azioni</li><li>S.s. – Società Semplice</li><li>Società in accomandita per azioni</li><li>Società Cooperativa</li><li>Associazioni</li></ul>"},
+ {id:"attivare",c:"attivazione",q:"Come attivare la fiscalizzazione in cloud?",a:"Per attivare gratuitamente la funzione Cassa Fiscale Online, accedi al tuo profilo Amenitiz e segui le istruzioni nelle impostazioni. È facilissimo!"},
+ {id:"serve",c:"attivazione",q:"Cosa mi serve per attivarla?",a:"Una Partita IVA e l’accesso al tuo Cassetto fiscale (Fatture e Corrispettivi). Ti chiederemo di conferire un incarico: un’autorizzazione di lunga durata, limitata alle sole operazioni necessarie, senza condividere password che scadono."},
+ {id:"gratis",c:"attivazione",q:"La Cassa Fiscale Online è davvero gratis?",a:"Assolutamente. Nessun costo di attivazione, nessun canone mensile: è completamente gratis. Non devi acquistare stampanti fiscali o altri apparecchi."},
+ {id:"societa",c:"attivazione",q:"Ho più strutture o più società. Funziona lo stesso?",a:"Sì. Se il tuo account ha più società (Partite IVA), scegli quella corretta al momento dell’emissione e i totali restano separati per società."},
+ {id:"acconto",c:"pagamenti",q:"Come gestite acconti e caparre?",a:"Lo scontrino riporta tutte le voci originali del soggiorno e indica come pagato solo l’acconto ricevuto; il resto risulta non riscosso. Quando l’ospite salda, un nuovo scontrino certifica solo il saldo, collegato al primo."},
+ {id:"parziale",c:"pagamenti",q:"E se l’ospite paga solo una parte del conto?",a:"Funziona come per l’acconto: il conto resta intero, l’importo pagato è certificato, la differenza è indicata come non riscossa. Non creiamo mai voci fittizie né quantità frazionate."},
+ {id:"metodo",c:"pagamenti",q:"Devo indicare io se il pagamento è in contanti o con carta?",a:"No. Amenitiz riconosce il metodo di pagamento registrato e lo riporta sullo scontrino come contanti o pagamento elettronico. Se l’ospite paga con più metodi, gli importi sono riportati separatamente."},
+ {id:"tassa",c:"pagamenti",q:"Come viene gestita la tassa di soggiorno?",a:"Imposti una volta il codice Natura (il motivo di esenzione IVA) per ogni tassa di soggiorno. Amenitiz lo applica in automatico su ogni scontrino."},
+ {id:"fattura",c:"pagamenti",q:"L’ospite vuole la fattura dopo aver ricevuto lo scontrino. Si può?",a:"Sì. Emetti la fattura elettronica via SDI dalla prenotazione: Amenitiz inserisce i riferimenti agli scontrini già trasmessi e registra lo scorporo dai corrispettivi, così l’importo non viene contato due volte. Lo scontrino originale resta valido e i pagamenti non cambiano. Serve che il conto sia saldato."},
+ {id:"annullo",c:"pagamenti",q:"Ho sbagliato uno scontrino. Posso annullarlo?",a:"Sì. Lo annulli da Amenitiz e viene trasmesso un documento di annullo. Lo scontrino originale resta nello storico; la rettifica compare nella giornata in cui la fai."},
+ {id:"errore",c:"pagamenti",q:"Cosa succede se la trasmissione non va a buon fine?",a:"Il pagamento non risulta certificato finché l’AdE non conferma. Puoi riprovare senza rischio: Amenitiz impedisce l’invio di un secondo scontrino per la stessa operazione."},
+ {id:"chiusura",c:"chiusura",q:"Devo fare la chiusura giornaliera?",a:"Non c’è un azzeramento come con l’RT, perché ogni scontrino è già trasmesso all’AdE. Amenitiz ti offre comunque una chiusura giornaliera completa: totali per metodo di pagamento, importi non riscossi, riepilogo IVA, annulli, fatture emesse dopo gli scontrini e quadratura del fondo cassa."},
+ {id:"commercialista",c:"chiusura",q:"Cosa riceve il mio commercialista?",a:"La chiusura giornaliera in PDF e il dettaglio in CSV con identificativi dei documenti, date, importi, IVA e rettifiche. Le fatture restano disponibili come oggi."}];
+
+const OBJ=[
+ {id:"o-rt",q:"“Ho già il registratore telematico e funziona.”",a:"Ottimo per ora. Con Amenitiz elimini la seconda cassa e il doppio inserimento: ogni vendita del PMS è certificata dove nasce, e la chiusura giornaliera si fa in un solo posto. Niente manutenzione o verifiche dell’apparecchio."},
+ {id:"o-comm",q:"“Il mio commercialista non si fida dei software.”",a:"È un canale previsto dalla legge (D.lgs. 1/2024), con software certificati e fornitori accreditati dall’AdE. Ogni scontrino è trasmesso singolarmente e il commercialista riceve un report giornaliero dettagliato in CSV."},
+ {id:"o-fatt",q:"“Emetto già fattura a tutti, anche ai privati.”",a:"Funziona, ma chiede i dati fiscali di ogni ospite e appesantisce la reception. Con lo scontrino non servono dati dell’ospite, e se poi chiede la fattura la emetti comunque, collegata allo scontrino."},
+ {id:"o-date",q:"“E se le date dell’AdE slittano?”",a:"Il prodotto segue il calendario ufficiale. Fino all’avvio restano disponibili la fattura elettronica SDI e il documento commerciale online per chi vende poco."},
+ {id:"o-cap",q:"“Gestite caparre e pagamenti divisi?”",a:"Sì, è il cuore del prodotto: acconti, saldi successivi e pagamenti con più metodi sono certificati correttamente, senza mai duplicare la vendita."}];
+
+const SCEN=[
+ {id:"pieno",t:"Pagamento completo al check-out",d:"Uno scontrino con tutte le voci del conto, totale pagato, nulla di non riscosso.",r:[["Hamburger","€ 10,00"],["Acqua","€ 2,00"]],tot:[["Totale","€ 12,00",1],["Pagato","€ 12,00"],["Non riscosso","€ 0,00",2]]},
+ {id:"acconto",t:"Acconto alla prenotazione",d:"Scontrino con le voci originali del soggiorno: l’acconto risulta pagato, il resto “non riscosso”. Nessuna voce fittizia, nessuna quantità frazionata.",r:[["Pernottamento","€ 100,00"]],tot:[["Totale","€ 100,00",1],["Pagato (acconto con carta)","€ 40,00"],["Non riscosso","€ 60,00",2]]},
+ {id:"saldo",t:"Saldo pagato in un secondo momento",d:"Un nuovo scontrino certifica solo l’importo incassato e resta collegato al primo. La vendita non viene mai contata due volte: nel riepilogo resta una vendita da € 100, incassata in due volte.",r:[["Saldo del soggiorno, collegato allo scontrino precedente","€ 60,00"]],tot:[["Incassato oggi","€ 60,00",1],["Già certificato in precedenza","€ 40,00",2]]},
+ {id:"parziale",t:"L’ospite paga solo una parte",d:"Il conto resta intero: l’importo pagato è certificato, la differenza è indicata come non riscossa e potrà essere certificata quando incassata.",r:[["Hamburger","€ 10,00"],["Acqua","€ 2,00"]],tot:[["Totale","€ 12,00",1],["Pagato (contanti)","€ 5,00"],["Non riscosso","€ 7,00",2]]},
+ {id:"metodi",t:"Pagamento con più metodi",d:"Contanti e pagamenti elettronici vengono riportati separatamente, come richiesto dall’AdE. Il metodo è riconosciuto in automatico.",r:[["Cena ristorante","€ 64,00"]],tot:[["Totale","€ 64,00",1],["Pagato in contanti","€ 24,00"],["Pagato con carta","€ 40,00"]]},
+ {id:"tassa",t:"Tassa di soggiorno",d:"Configuri una volta il codice Natura (motivo di esenzione IVA) e viene applicato automaticamente.",r:[["Pernottamento (2 notti)","€ 180,00"],["Tassa di soggiorno (Natura N1)","€ 4,00"]],tot:[["Totale","€ 184,00",1],["Pagato","€ 184,00"]]},
+ {id:"fattura",t:"L’ospite chiede la fattura dopo lo scontrino",d:"Fattura elettronica via SDI con riferimento agli scontrini originali (scorporazione dai corrispettivi). I pagamenti restano invariati e la vendita non viene contata due volte.",r:[["Pernottamento","€ 100,00"],["Rif. scontrini","DC-001, DC-002"]],tot:[["Totale fattura","€ 100,00",1],["Già pagato","€ 100,00"],["Scorporo dai corrispettivi","− € 100,00",2]]},
+ {id:"annullo",t:"Errore su uno scontrino",d:"Lo annulli con un documento di annullo trasmesso all’AdE. L’originale resta tracciato, la rettifica compare nel giorno in cui è fatta.",r:[["Annullo dello scontrino del giorno prima","− € 50,00"]],tot:[["Rettifica di oggi","− € 50,00",1]]},
+ {id:"mancia",t:"Mancia o importo in eccesso",d:"L’eccedenza rispetto al conto non viene certificata come vendita: Amenitiz riduce automaticamente l’importo certificabile al dovuto.",r:[["Conto bar","€ 18,00"]],tot:[["Incassato","€ 20,00"],["Certificato","€ 18,00",1],["Mancia, non certificata","€ 2,00",2]]}];
+
+const BENEFITS=[
+ ["point_of_sale","Niente registratore telematico","Nessun apparecchio da acquistare, installare o sottoporre a verifica periodica. Tutto avviene in cloud."],
+ ["receipt_long","Scontrino dalla prenotazione","Emetti lo scontrino elettronico da una prenotazione, da un conto o per più conti insieme. Voci, prezzi e IVA arrivano già dal PMS."],
+ ["payments","Acconti, parziali e saldi","Gestiamo il modo in cui gli hotel incassano davvero: caparra alla prenotazione, saldo al check-out, pagamenti divisi. Senza mai certificare due volte lo stesso importo."],
+ ["request_quote","Fattura anche dopo lo scontrino","Se l’ospite chiede la fattura, la emetti via SDI collegandola agli scontrini già trasmessi, con lo scorporo dai corrispettivi tracciato."],
+ ["summarize","Chiusura giornaliera","Un report di fine giornata con incassi per metodo di pagamento, riepilogo IVA, annulli e fondo cassa. In PDF e CSV, pronto per il commercialista."],
+ ["contactless","POS Amenitiz incluso nel flusso","Carte, contactless e Tap to Pay con i POS Amenitiz. Il metodo di pagamento (contanti o elettronico) viene riconosciuto in automatico sullo scontrino."]];
+
+const STEPS=[
+ ["Attiva e collega l’AdE","Attivi la funzione dalle impostazioni e autorizzi l’accesso al tuo Cassetto fiscale con un incarico, limitato alle sole operazioni necessarie. Per la Cassa Fiscale Online: entra nel tuo profilo Amenitiz e segui le semplici istruzioni. È facilissimo, puoi farlo subito!"],
+ ["Incassa ed emetti","Registri il pagamento ed emetti lo scontrino dalla prenotazione (scheda Fatture), dal pannello del conto o in blocco dalla pagina Conti. Se l’account ha più società, scegli quella corretta."],
+ ["Trasmissione immediata","Lo scontrino è inviato all’Agenzia delle Entrate al momento dell’emissione. Lo vedi come trasmesso solo dopo la conferma; un nuovo tentativo non genera mai un secondo scontrino."],
+ ["Chiudi la giornata","Generi la chiusura giornaliera, controlli cassa ed eccezioni e la condividi con il commercialista in PDF e CSV."]];
+
+const OFFER=[
+ ["Fattura elettronica via SDI","Ospiti aziende o privati che chiedono fattura","oggi"],
+ ["Documento commerciale online automatico","Strutture con poche vendite al giorno","oggi"],
+ ["POS Amenitiz","Chi incassa con carta in struttura","oggi"],
+ ["Scontrino elettronico con software certificato","Tutte le strutture, anche con ristorante, bar e alti volumi","2027"],
+ ["Fattura dopo lo scontrino","Ospiti che chiedono fattura dopo aver pagato","2027"],
+ ["Chiusura giornaliera","Titolari, receptionist e commercialisti","2027"]];
+
+const COMPL=[
+ ["bolt","Ogni scontrino arriva subito all’AdE","Non c’è un invio cumulativo di fine giornata: ogni documento è trasmesso quando lo emetti e l’Agenzia gli assegna un identificativo univoco, che conserviamo con lo scontrino."],
+ ["handshake","Partner certificati","La trasmissione passa per Invopop, che già gestisce la fatturazione elettronica Amenitiz in Italia e in altri quattro Paesi, e per il suo partner A-Cube, specializzato nelle API fiscali italiane."],
+ ["content_copy","Nessun documento duplicato","Un importo già certificato non si può selezionare di nuovo. Un pagamento risulta certificato solo dopo la conferma, e un nuovo tentativo non genera mai un secondo scontrino."],
+ ["history","Storico che non si riscrive","Uno scontrino accettato non si modifica: si annulla con un documento dedicato. Le chiusure già finalizzate restano intatte e ogni rettifica crea una revisione tracciata."],
+ ["inventory","Dati conservati e verificabili","Nel nuovo regime il dettaglio di ogni operazione è conservato per 10 anni e consultabile da AdE e Guardia di Finanza in caso di controllo."],
+ ["gavel","Riferimenti normativi","D.lgs. n. 1/2024; Legge di Bilancio 2025 (L. 207/2024, art. 1, commi 74 e 77); provvedimenti AdE del "+ADE21+" e del "+ADE31+"."]];
+
+const QUICK=[["rt","Devo ancora usare il registratore?"],["nuovo-canale","È davvero conforme?"],["gratis","Quanto costa?"],["acconto","Come gestite gli acconti?"],["fattura","Fattura dopo lo scontrino?"],["chiusura","Serve la chiusura giornaliera?"]];
+
+const $=s=>document.querySelector(s);
+const main=$("#main"),nav=$("#nav"),toast=$("#toast");
+const state={faqCat:"tutte",faqQ:"",scen:"acconto",step:0,offer:"tutti",open:new Set(["rt"])};
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);say("Risposta copiata")}catch(e){say("Copia non riuscita: seleziona il testo")}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const today=new Date();today.setHours(0,0,0,0);
+const golive=new Date(2027,3,15);
+const days=Math.max(0,Math.round((golive-today)/864e5));
+
+nav.innerHTML=SECTIONS.map(s=>s.sep?'<div class="sep" role="separator"></div>':`<a href="#${s.id}" data-id="${s.id}" class="${s.int?"int":""}"><span class="ms" aria-hidden="true">${s.ic}</span>${s.t}</a>`).join("");
+
+const acc=(items,pre)=>`<div class="acc">${items.map(f=>`<div class="it ${state.open.has(f.id)?"open":""}" id="${pre}${f.id}"><button class="hd" aria-expanded="${state.open.has(f.id)}" data-tog="${f.id}">${f.q}<span class="ms" aria-hidden="true">expand_more</span></button><div class="bd"><div>${f.a}</div><div><button class="btn sm" data-copy="${f.id}"><span class="ms" aria-hidden="true" style="font-size:16px">content_copy</span>Copia risposta</button></div></div></div>`).join("")}</div>`;
+
+const V={
+home:()=>`<div class="view">
+<div class="hero">
+<div class="card" style="display:flex;flex-direction:column;gap:16px">
+<div class="chips"><span class="badge b-p">Italia · Fiscalizzazione</span><span class="badge b-w">Nuovo regime AdE da aprile 2027</span></div>
+<h1>Scontrini e fatture elettroniche direttamente dal PMS Amenitiz. Senza registratore telematico.</h1>
+<p class="lead">Camere, colazioni, ristorante, bar ed extra: con la Cassa Fiscale Online di Amenitiz ogni vendita viene certificata e trasmessa all’Agenzia delle Entrate nel momento in cui la registri. Nessuna stampante fiscale, nessuna seconda cassa, nessun inserimento doppio.</p>
+<div class="chips"><a class="btn pri" href="#incassi"><span class="ms" aria-hidden="true">play_circle</span>Vedi come funziona</a><a class="btn" href="#faq"><span class="ms" aria-hidden="true">help</span>Domande dei clienti</a></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:16px;justify-content:space-between">
+<div class="kpi"><b>${days} giorni</b><span>al 15 aprile 2027, quando gli esercenti potranno trasmettere i corrispettivi con software certificati</span></div>
+<div class="kpi"><b>0 €</b><span>di attivazione e di canone mensile per la Cassa Fiscale Online</span></div>
+<div class="kpi"><b>1 sola cassa</b><span>il PMS: niente RT accanto alla reception o al ristorante</span></div>
+<a href="#date" style="font-weight:600">Vedi il calendario AdE →</a>
+</div>
+</div>
+<section style="display:flex;flex-direction:column;gap:12px"><h2>Il cliente ti chiede…</h2><p class="note">Tocca una domanda per aprire la risposta pronta da copiare.</p>
+<div class="qgrid">${QUICK.map(([id,t])=>`<button class="btn" data-go="faq-${id}">${t}<span class="ms" aria-hidden="true">arrow_forward</span></button>`).join("")}</div></section>
+<div class="alert a-i ai-only" style="align-items:center;flex-wrap:wrap"><span class="ms" aria-hidden="true" style="color:var(--p60)">auto_awesome</span><span style="flex:1 1 260px"><b>Hai un dubbio che non trovi qui?</b> Chiedilo all’assistente AI: risponde solo con le informazioni di questa guida e ti prepara una risposta da inviare al cliente.</span><button class="btn pri" data-ai="1">Chiedi all’AI</button></div>
+<section style="display:flex;flex-direction:column;gap:12px"><h2>Esplora per argomento</h2>
+<div class="grid">${SECTIONS.filter(s=>s.id&&s.id!=="home").map(s=>`<a class="tile" href="#${s.id}" style="text-decoration:none;color:inherit"><span class="ms" aria-hidden="true">${s.ic}</span><h3>${s.t}</h3></a>`).join("")}</div></section>
+</div>`,
+
+prodotto:()=>`<div class="view">
+<h1>Amenitiz Cassa Fiscale Online, invia i corrispettivi gratis</h1>
+<p class="lead">Il tuo PMS Amenitiz o il tuo POS Amenitiz sono già conformi alle nuove normative fiscali dell’<a href="https://www.agenziaentrate.gov.it/portale/">Agenzia delle Entrate</a> sui corrispettivi: non serve una stampante fiscale separata e non ci sono costi aggiuntivi.</p>
+<div class="alert a-ok"><span class="ms" aria-hidden="true" style="color:var(--ok)">check_circle</span><b>Amenitiz è al tuo fianco, passo dopo passo. Insieme, faremo in modo che la tua attività continui a funzionare senza intoppi e sia sempre conforme alle normative fiscali.</b></div>
+<h2>Trasmetti i corrispettivi gratis</h2>
+<div class="grid">
+<div class="tile"><span class="ms" aria-hidden="true">cloud_done</span><h3>Conformità fiscale in cloud, gratis</h3><p>La Cassa Fiscale Online è gratis. I corrispettivi vengono inviati e conservati sul cloud: perfetto per chi opera in mobilità.</p></div>
+<div class="tile"><span class="ms" aria-hidden="true">print_disabled</span><h3>Non serve la stampante fiscale</h3><p>Amenitiz registra e trasmette automaticamente i corrispettivi all’Agenzia delle Entrate, senza bisogno di una stampante fiscale.</p></div>
+<div class="tile"><span class="ms" aria-hidden="true">toggle_on</span><h3>Si attiva in pochi click</h3><p>Per abilitare la funzione Cassa Fiscale Online, entra nel tuo profilo Amenitiz e segui le semplici istruzioni. È facilissimo, puoi farlo subito!</p></div>
+</div>
+<h2>Perché adesso</h2>
+<div class="grid">
+<div class="tile" style="background:var(--muted)"><h3>Oggi</h3><p>Il documento commerciale online è adatto solo a chi vende poco. Hotel con ristorante, bar o una reception molto attiva devono certificare le vendite con un registratore telematico (RT) fisico: una seconda cassa, dati da reinserire e chiusure da riconciliare a mano. In alternativa si emette fattura a tutti, anche ai privati.</p></div>
+<div class="tile" style="background:var(--p05);border-color:var(--p20)"><h3>Dal 15 aprile 2027</h3><p>L’Agenzia delle Entrate apre la trasmissione dei corrispettivi tramite soluzioni software certificate, gestite da fornitori accreditati. Ogni attività, a prescindere dal volume di vendite, potrà certificare scontrini senza RT. Amenitiz porta questa possibilità dentro il tuo PMS.</p></div>
+</div>
+<h2>Una sola piattaforma per vendere, incassare e certificare</h2>
+<div class="grid">${BENEFITS.map(([i,t,d])=>`<div class="tile"><span class="ms" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+<h2>Come funziona, in quattro passaggi</h2>
+<div class="steps" role="tablist" aria-label="Passaggi">${STEPS.map(([t],i)=>`<button role="tab" aria-selected="${state.step===i}" data-step="${i}"><span class="num">${i+1}</span><span style="font-weight:600">${t}</span></button>`).join("")}</div>
+<div class="card" role="tabpanel"><h3 style="margin-bottom:6px">${state.step+1}. ${STEPS[state.step][0]}</h3><p style="color:var(--ink2)">${STEPS[state.step][1]}</p></div>
+</div>`,
+
+incassi:()=>{const s=SCEN.find(x=>x.id===state.scen);return `<div class="view">
+<h1>Cosa succede in ogni situazione di incasso</h1>
+<p class="lead">Scegli una situazione: a destra vedi cosa fa Amenitiz e come appare il documento.</p>
+<div class="split">
+<div class="list" role="listbox" aria-label="Situazioni">${SCEN.map(x=>`<button role="option" aria-selected="${x.id===state.scen}" data-scen="${x.id}"><span class="ms" aria-hidden="true">${x.id===state.scen?"radio_button_checked":"radio_button_unchecked"}</span>${x.t}</button>`).join("")}</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h2 style="margin-bottom:8px">${s.t}</h2><p style="color:var(--ink2);font-size:16px">${s.d}</p></div>
+<div class="rcpt" aria-label="Esempio di documento">
+<div class="r" style="font-weight:600"><span>${s.id==="fattura"?"Fattura elettronica (SDI)":s.id==="annullo"?"Documento di annullo":"Scontrino elettronico"}</span><span class="badge b-ok"><span class="ms" aria-hidden="true" style="font-size:14px">check_circle</span>Trasmesso</span></div>
+${s.r.map(([a,b])=>`<div class="r"><span>${a}</span><span>${b}</span></div>`).join("")}
+<div class="tot">${s.tot.map(([a,b,k])=>`<div class="r ${k===2?"dim":""}" style="${k===1?"font-weight:600":""}"><span>${a}</span><span>${b}</span></div>`).join("")}</div>
+<p class="note" style="margin-top:6px">Esempio illustrativo.</p>
+</div></div></div></div>`},
+
+offerta:()=>`<div class="view">
+<h1>Tutti gli strumenti, dal documento commerciale alla fattura</h1>
+<p class="lead">L’offerta fiscale Amenitiz in Italia: cosa puoi vendere oggi e cosa arriva con il nuovo regime AdE.</p>
+<div class="chips" role="group" aria-label="Filtra">${[["tutti","Tutti"],["oggi","Disponibili oggi"],["2027","Con il nuovo regime (aprile 2027)"]].map(([k,t])=>`<button class="chip" aria-pressed="${state.offer===k}" data-offer="${k}">${t}</button>`).join("")}</div>
+<div class="scroll"><table><thead><tr><th>Prodotto</th><th>Per chi</th><th>Disponibilità</th></tr></thead><tbody>
+${OFFER.filter(o=>state.offer==="tutti"||o[2]===state.offer).map(([p,c,d])=>`<tr><td style="font-weight:600">${p}</td><td>${c}</td><td>${d==="oggi"?'<span class="badge b-ok">Disponibile oggi</span>':'<span class="badge b-w">Con l’avvio del nuovo regime AdE (aprile 2027)</span>'}</td></tr>`).join("")}
+</tbody></table></div></div>`,
+
+date:()=>{const ev=[[new Date(2026,10,5),"5 novembre 2026","Agenzia delle Entrate e Assosoftware fissano la roadmap."],[new Date(2026,11,15),"Metà dicembre 2026","Termina la sperimentazione con un primo gruppo di produttori software."],[new Date(2027,0,15),"Metà gennaio 2027","Certificazione e omologazione delle soluzioni software."],[new Date(2027,2,15),"15 marzo 2027","Accreditamento dei fornitori (erogatori) che trasmettono i dati all’AdE."],[golive,"15 aprile 2027","Gli esercenti possono trasmettere i corrispettivi con soluzioni certificate, senza registratore telematico."]];
+let rows=[],placed=false;ev.forEach(([d,l,t],i)=>{if(!placed&&today<d){rows.push(`<div class="ev now"><div class="d" style="color:var(--warn)">Oggi</div><p style="color:var(--ink2)">Mancano ${days} giorni all’avvio.</p></div>`);placed=true}rows.push(`<div class="ev ${i===4?"key":d<=today?"done":""}"><div class="d">${l}</div><p style="color:var(--ink2)">${t}</p></div>`)});
+return `<div class="view"><h1>Il calendario dell’Agenzia delle Entrate</h1><p class="lead">Dal 15 aprile 2027 gli esercenti potranno usare software certificati al posto del registratore telematico.</p>
+<div class="card"><div class="tl">${rows.join("")}</div></div>
+<div class="alert a-i"><span class="ms" aria-hidden="true" style="color:var(--p60)">info</span><span>Date riportate da ItaliaOggi dopo l’incontro tra Agenzia delle Entrate e Assosoftware del 5 novembre 2026. Possono cambiare con i provvedimenti ufficiali: ti avviseremo noi prima dell’attivazione.</span></div></div>`},
+
+pos:()=>{const ck=store.get("cfo-ck",{});const li=(k,t)=>`<li><label><input type="checkbox" data-ck="${k}" ${ck[k]?"checked":""}><span>${t}</span></label></li>`;return `<div class="view">
+<h1>Il POS dedicato alla tua attività</h1>
+<p class="lead">Accetta pagamenti con carta di credito, di debito e contactless con le soluzioni Amenitiz. E sei conforme alla normativa fiscale.</p>
+<div class="alert a-i"><span class="ms" aria-hidden="true" style="color:var(--p60)">info</span><span>Nota: il POS Solo è conforme solo quando è collegato a uno smartphone o tablet tramite l’app Amenitiz per accettare pagamenti.</span></div>
+<h2>Collegamento POS e Registratore di Cassa, gratis</h2>
+<p class="lead">La Legge di Bilancio 2025 richiede che, a partire dai primi mesi del 2026, tutti i dispositivi di cassa siano registrati online sul portale ufficiale dell’Agenzia delle Entrate per garantire la piena conformità. I tuoi dispositivi Amenitiz sono già compatibili, quindi non ti serve nessun dispositivo aggiuntivo: devi solo registrarti online per <b>restare conforme</b> e operare in totale tranquillità.</p>
+<div class="alert a-ok"><span class="ms" aria-hidden="true" style="color:var(--ok)">support_agent</span><b>Al tuo fianco in ogni momento. Insieme, possiamo garantire che la tua attività arrivi ben preparata.</b></div>
+<div class="card"><h3 style="margin-bottom:10px">Registra il tuo sistema di cassa per garantire la piena conformità</h3><ul class="ul">
+<li>A partire dai primi mesi del 2026, l’<b>Articolo 9</b> della legge di bilancio 2025 richiede che tutti i dispositivi di cassa siano <b>registrati online sul portale ufficiale dell’Agenzia delle Entrate</b> per garantire la conformità alle nuove normative.</li>
+<li>Dall’attivazione del portale (prevista per marzo 2026) i commercianti hanno <b>45 giorni per registrare i loro dispositivi</b>.</li>
+<li>È molto probabile che tu abbia già effettuato la registrazione presso l’Agenzia delle Entrate e che i tuoi dati siano presenti nella sezione “Fatture e Corrispettivi”. <b>In caso contrario, dovrai registrare i tuoi dispositivi</b>.</li>
+<li><b>Amenitiz ti contatterà</b> non appena apriranno le registrazioni e ti accompagnerà in tutti i passaggi successivi.</li>
+<li>Se non registri il tuo sistema di cassa potresti incorrere in <b>sanzioni</b> o addirittura nella <b>sospensione</b> della tua licenza commerciale.</li></ul></div>
+<div class="tile" style="background:var(--p05);border-color:var(--p20)"><h3>Conformità fiscale gratuita</h3><p>Vuoi essere a norma con il fisco senza bisogno della stampante fiscale? Con Cassa Fiscale Online, Amenitiz ti offre una soluzione <b>gratuita e già integrata</b> con i nostri POS. L’app Amenitiz diventa la tua cassa, ed <b>invia in automatico i corrispettivi</b> all’Agenzia delle Entrate, gratis. Così la tua attività può operare a norma di legge, anche in mobilità, senza che tu debba spendere per dispositivi aggiuntivi.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div style="display:flex;flex-direction:column;gap:10px"><h2>Cosa devo fare</h2><p class="note">Checklist da seguire con il cliente; le spunte restano solo in questo browser.</p><ol class="ck">
+${li("a1","Accedi all’area riservata “Fatture e Corrispettivi” (con SPID, CIE o CNS).")}${li("a2","Entra nella sezione “Accreditamento e censimento dispositivi”.")}${li("a3","Seleziona Stripe come operatore di pagamento.")}${li("a4","Inserisci il codice fiscale di Stripe [da confermare] e l’identificativo del lettore di carte o di Tap to Pay (il numero seriale è nelle impostazioni del dispositivo).")}${li("a5","Se usi anche un registratore telematico, indica la matricola del dispositivo RT (sul retro della stampante, di solito inizia con 99). Se usi Cassa Fiscale Online, effettua la registrazione dentro la “Procedura Web o Documento Commerciale Online”.")}</ol></div>
+<div style="display:flex;flex-direction:column;gap:10px"><h2>Procedura di associazione del POS</h2><p class="note">Sul sito dell’Agenzia delle Entrate.</p><ol class="ck">
+${li("b1","Entra sul sito dell’AdE, in “Fatture e Corrispettivi”.")}${li("b2","Vai su “Documento Commerciale online”.")}${li("b3","Clicca su “Collegamento con strumenti di pagamento elettronico”.")}${li("b4","Clicca su “Inserisci collegamento” e, dalla lista dei POS non ancora collegati, seleziona quelli che vuoi collegare.")}</ol>
+<button class="btn sm" data-reset style="align-self:flex-start"><span class="ms" aria-hidden="true" style="font-size:16px">restart_alt</span>Azzera le spunte</button></div>
+</div></div>`},
+
+conformita:()=>`<div class="view">
+<h1>Perché i clienti possono stare tranquilli</h1>
+<p class="lead">Ogni punto qui sotto è pensato per rispondere a un dubbio del cliente o del suo commercialista.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${COMPL.map(([i,t,d])=>`<div class="tile"><span class="ms" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div>`,
+
+faq:()=>{const q=state.faqQ.toLowerCase();const items=FAQ.filter(f=>(state.faqCat==="tutte"||f.c===state.faqCat)&&(!q||strip(f.q+" "+f.a).toLowerCase().includes(q)));
+return `<div class="view"><h1>Domande frequenti</h1><p class="lead">${FAQ.length} risposte pronte da copiare e inviare al cliente.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><input id="fq" type="search" value="${esc(state.faqQ)}" placeholder="Filtra le domande…" aria-label="Filtra le domande" style="height:44px;border-radius:8px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink);flex:1 1 260px">
+<button class="btn" data-openall><span class="ms" aria-hidden="true">unfold_more</span>Apri tutte</button></div>
+<div class="chips" role="group" aria-label="Categoria">${[["tutte","Tutte"]].concat(CATS).map(([k,t])=>`<button class="chip" aria-pressed="${state.faqCat===k}" data-cat="${k}">${t} <span style="opacity:.7">${k==="tutte"?FAQ.length:FAQ.filter(f=>f.c===k).length}</span></button>`).join("")}</div>
+<div id="faqlist">${items.length?acc(items,"faq-"):'<div class="card"><p>Nessuna domanda trovata. Prova con un’altra parola o scegli “Tutte”.</p></div>'}</div></div>`},
+
+interno:()=>`<div class="view">
+<div class="internal"><span class="ms" aria-hidden="true">lock</span><span><b>Uso interno · Marketing, Vendite, Account management.</b> Non condividere questa sezione con i clienti.</span></div>
+<h1>Come raccontarlo e cosa non promettere</h1>
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Il messaggio in una frase</h2><p style="font-size:20px;line-height:1.4">“Con Amenitiz certifichi ogni vendita, camere e ristorante compresi, direttamente dal PMS: niente registratore telematico, niente doppio lavoro.”</p><div><button class="btn sm" data-copytext="Con Amenitiz certifichi ogni vendita, camere e ristorante compresi, direttamente dal PMS: niente registratore telematico, niente doppio lavoro."><span class="ms" aria-hidden="true" style="font-size:16px">content_copy</span>Copia</button></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Clienti ideali</h2><ul class="ul"><li>Hotel con ristorante o bar</li><li>Strutture con molti extra in reception</li><li>Clienti che oggi emettono fattura a tutti pur di evitare l’RT</li><li>Prospect persi per l’assenza di un’integrazione fiscale</li></ul></div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Il contesto: l’Italia fiscalizza poco nel PMS</h2><p class="note">Quota di conti fiscalizzati in Amenitiz per Paese.</p>
+<div class="bars">${[["Francia",44],["Portogallo",40],["Spagna",35],["Italia",5]].map(([c,v])=>`<div class="bar ${c==="Italia"?"it":""}"><span>${c}</span><div class="tr"><div class="fill" style="width:${v/44*100}%"></div></div><b>${v}%</b></div>`).join("")}</div>
+<p style="color:var(--ink2)">Il nostro partner riceve già richieste da hotel Amenitiz che vogliono emettere corrispettivi dal PMS, senza RT e senza fatturare anche ai privati.</p></div></div>
+<div class="alert a-w" style="flex-direction:column;gap:8px"><b style="display:flex;gap:8px;align-items:center"><span class="ms" aria-hidden="true">block</span>Da non promettere (ancora)</b><ul class="ul" style="color:inherit">
+<li>Una data di attivazione precisa: dipende dai provvedimenti AdE e dall’accreditamento del partner.</li>
+<li>Il formato della numerazione dei documenti: in definizione.</li>
+<li>Che la chiusura giornaliera sia una “chiusura Z” ufficiale: è un report di riconciliazione Amenitiz, non un invio all’AdE.</li>
+<li>Rimborsi e note di credito, codice lotteria, collegamento POS per soluzioni software: in valutazione.</li>
+<li>Prezzi diversi da quelli comunicati dal team prodotto (il PR FAQ dice “completamente gratis”: confermare che valga anche per gli scontrini emessi dal PMS).</li>
+<li>Il PR FAQ dice che PMS e POS sono “già conformi”: oggi vale per il documento commerciale online, adatto ai bassi volumi. Per ristoranti, bar e alti volumi vale dal nuovo regime (aprile 2027).</li>
+<li>Sezione Collegamento POS: testo scritto prima dell’apertura del portale AdE (marzo 2026). Verificare date e il codice fiscale di Stripe, segnato come da confermare nella pagina Notion.</li></ul></div>
+<h2>Obiezioni frequenti</h2>${acc(OBJ,"obj-")}</div>`,
+
+fonti:()=>`<div class="view"><h1>Fonti</h1><div class="card"><ul class="ul">
+<li><a href="https://www.italiaoggi.it/diritto-e-fisco/fisco/fisco-scontrini-telematici-al-via-da-aprile-operazioni-verificabili-online-da-ade-e-gdf-qt03x77o">ItaliaOggi, scontrini telematici al via da aprile</a></li>
+<li><a href="https://docs.invopop.com/guides/it-ticket">Invopop, Smart Receipts Italia</a></li>
+<li><a href="https://www.agenziaentrate.gov.it/portale/">Agenzia delle Entrate</a></li>
+<li>Provvedimenti AdE del ${ADE21} e del ${ADE31}</li>
+<li><a href="https://app.notion.com/p/amenitiz/PR-FAQ-Smart-Receipts-3d105df477a280739b1acb297ad97ba3">PR FAQ Smart Receipts (Notion, interno)</a></li>
+<li><a href="https://app.notion.com/p/amenitiz/IT-Collegamento-POS-e-Registratore-di-Cassa-gratis-3d105df477a28046aee6e11351a0195a">Collegamento POS e Registratore di Cassa (Notion, interno)</a></li>
+<li>PRD Italia: <a href="https://app.notion.com/p/amenitiz/IT-PMS-Milestone-1-Foundations-3f305df477a280d4a86beea08fd810a8">M1</a>, <a href="https://app.notion.com/p/amenitiz/IT-PMS-Milestone-2-Invoices-after-commercial-docs-scorporazione-dai-corrispettivi-3f305df477a280d9b92ed40758871f7e">M2</a>, <a href="https://app.notion.com/p/amenitiz/Milestone-3-DRAFT-Closing-report-IT-3f305df477a28033a9e7ce3e959ec4dd">M3 (bozza)</a> (Notion, interni)</li></ul>
+<p class="note" style="margin-top:12px">Contenuto informativo: non sostituisce il parere del commercialista. Aggiornato a dicembre 2026.</p></div></div>`};
+
+let cur="";
+function render(focus){
+ const h=location.hash.slice(1)||"home";
+ let view=h,target=null;
+ if(h.startsWith("faq-")){view="faq";target=h;const id=h.slice(4);state.open.add(id);const f=FAQ.find(x=>x.id===id);if(f&&state.faqCat!=="tutte"&&state.faqCat!==f.c)state.faqCat="tutte";state.faqQ=""}
+ else if(h.startsWith("obj-")){view="interno";target=h;state.open.add(h.slice(4))}
+ else if(h.startsWith("scen-")){view="incassi";state.scen=h.slice(5)}
+ if(!V[view])view="home";
+ main.innerHTML=V[view]();
+ for(const a of nav.querySelectorAll("a"))a.toggleAttribute("aria-current",a.dataset.id===view),a.dataset.id===view&&a.setAttribute("aria-current","page");
+ if(view!==cur||target){main.scrollTop=0;cur=view}
+ if(target){const el=document.getElementById(target);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash")}}
+ if(focus){const f=$("#fq");if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}
+}
+window.addEventListener("hashchange",()=>render());
+
+main.addEventListener("click",e=>{
+ const b=e.target.closest("button,a");if(!b)return;
+ const d=b.dataset;
+ if(d.tog){const it=b.closest(".it");const o=!it.classList.contains("open");it.classList.toggle("open",o);b.setAttribute("aria-expanded",o);o?state.open.add(d.tog):state.open.delete(d.tog);return}
+ if(d.copy){const f=FAQ.concat(OBJ).find(x=>x.id===d.copy);copy(f.q+"\n"+strip(f.a.replace(/<li>/g," · ")));return}
+ if(d.copytext){copy(d.copytext);return}
+ if(d.ai){openAI();return}
+ if(d.go){location.hash=d.go;return}
+ if(d.step){state.step=+d.step;render();return}
+ if(d.scen){state.scen=d.scen;render();return}
+ if(d.offer){state.offer=d.offer;render();return}
+ if(d.cat){state.faqCat=d.cat;render();return}
+ if("openall" in d){FAQ.forEach(f=>state.open.add(f.id));render();return}
+ if("reset" in d){store.set("cfo-ck",{});render();say("Spunte azzerate");return}
+});
+main.addEventListener("change",e=>{const c=e.target.dataset.ck;if(c){const s=store.get("cfo-ck",{});s[c]=e.target.checked;store.set("cfo-ck",s)}});
+main.addEventListener("input",e=>{if(e.target.id==="fq"){state.faqQ=e.target.value;render(true)}});
+
+// global search
+const q=$("#q"),res=$("#res");
+const IDX=[].concat(
+ FAQ.map(f=>({t:f.q,s:"Domande frequenti",h:"faq-"+f.id,x:strip(f.q+" "+f.a)})),
+ OBJ.map(f=>({t:f.q,s:"Guida interna · Obiezioni",h:"obj-"+f.id,x:strip(f.q+" "+f.a)})),
+ SCEN.map(f=>({t:f.t,s:"Casi di incasso",h:"scen-"+f.id,x:f.t+" "+f.d})),
+ BENEFITS.map(f=>({t:f[1],s:"Il prodotto",h:"prodotto",x:f[1]+" "+f[2]})),
+ COMPL.map(f=>({t:f[1],s:"Conformità",h:"conformita",x:strip(f[1]+" "+f[2])})),
+ OFFER.map(f=>({t:f[0],s:"Offerta Italia",h:"offerta",x:f.join(" ")})),
+ [{t:"Collegamento POS e Registratore di Cassa",s:"POS e collegamento",h:"pos",x:"POS collegamento registratore Stripe SPID CIE CNS accreditamento censimento dispositivi POS Solo Tap to Pay matricola"},
+  {t:"Calendario AdE: 15 aprile 2027",s:"Calendario AdE",h:"date",x:"date calendario gennaio marzo aprile 2027 omologazione certificazione accreditamento erogatori"}]);
+function search(){
+ const v=q.value.trim().toLowerCase();
+ if(v.length<2){res.hidden=true;return}
+ const words=v.split(/\s+/);
+ const hits=IDX.filter(i=>{const x=(i.t+" "+i.x).toLowerCase();return words.every(w=>x.includes(w))}).slice(0,10);
+ res.innerHTML=hits.length?hits.map(i=>`<button data-h="${i.h}">${esc(i.t)}<small>${esc(i.s)}</small></button>`).join(""):'<p style="padding:10px 12px;color:var(--ink3)">Nessun risultato</p>';
+ res.hidden=false;
+}
+q.addEventListener("input",search);
+q.addEventListener("focus",search);
+q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";res.hidden=true}if(e.key==="Enter"){const f=res.querySelector("button");f&&f.click()}if(e.key==="ArrowDown"){const f=res.querySelector("button");f&&(e.preventDefault(),f.focus())}});
+res.addEventListener("keydown",e=>{const b=e.target;if(e.key==="ArrowDown"&&b.nextElementSibling){e.preventDefault();b.nextElementSibling.focus()}if(e.key==="ArrowUp"){e.preventDefault();(b.previousElementSibling||q).focus()}});
+res.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;res.hidden=true;q.value="";if(location.hash==="#"+b.dataset.h)render();else location.hash=b.dataset.h});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))res.hidden=true});
+
+render();
+// ===== AI assistant =====
+const TIMELINE="Calendario AdE (fonte ItaliaOggi, incontro AdE–Assosoftware del 5 novembre 2026; date soggette a provvedimenti ufficiali): metà dicembre 2026 fine sperimentazione con un gruppo di produttori software; metà gennaio 2027 certificazione e omologazione delle soluzioni software (enti certificatori Politecnico di Milano e CNR Pisa); 15 marzo 2027 accreditamento degli erogatori; 15 aprile 2027 gli esercenti possono trasmettere i corrispettivi con soluzioni certificate, senza registratore telematico. Il dettaglio di ogni operazione è conservato 10 anni e consultabile da AdE e Guardia di Finanza in caso di controllo.";
+const POSTXT="POS: accetta carte di credito, debito e contactless con le soluzioni Amenitiz (anche Tap to Pay). Il POS Solo è conforme solo se collegato a smartphone o tablet tramite l’app Amenitiz. Collegamento POS e Registratore di Cassa: la Legge di Bilancio 2025 (Articolo 9) richiede dal 2026 la registrazione online dei dispositivi di cassa sul portale AdE; dall’apertura del portale (prevista marzo 2026) 45 giorni per registrare; senza registrazione possibili sanzioni o sospensione della licenza; Amenitiz contatta i clienti e li accompagna. Cosa fare: 1) area riservata Fatture e Corrispettivi (SPID, CIE o CNS); 2) sezione Accreditamento e censimento dispositivi; 3) selezionare Stripe come operatore di pagamento; 4) inserire codice fiscale di Stripe (da confermare con il team prodotto) e identificativo del lettore o di Tap to Pay (seriale nelle impostazioni del dispositivo); 5) se c’è un RT indicare la matricola (retro della stampante, di solito inizia con 99), se si usa Cassa Fiscale Online registrarsi nella Procedura Web o Documento Commerciale Online. Associazione POS sul sito AdE: Fatture e Corrispettivi > Documento Commerciale online > Collegamento con strumenti di pagamento elettronico > Inserisci collegamento e selezionare i POS non ancora collegati.";
+const INTERNAL="GUIDA INTERNA (solo per il team, non citare ai clienti come tale): messaggio in una frase: “Con Amenitiz certifichi ogni vendita, camere e ristorante compresi, direttamente dal PMS: niente registratore telematico, niente doppio lavoro.” Clienti ideali: hotel con ristorante o bar, strutture con molti extra in reception, clienti che emettono fattura a tutti per evitare l’RT, prospect persi per mancanza di integrazione fiscale. Contesto: in Italia solo il 5% dei conti Amenitiz è fiscalizzato nel PMS vs 44% Francia, 40% Portogallo, 35% Spagna (dato interno, non condividere con clienti). Da NON promettere: data di attivazione precisa; formato della numerazione dei documenti (in definizione); che la chiusura giornaliera sia una chiusura Z ufficiale (è un report di riconciliazione Amenitiz, non un invio all’AdE); rimborsi e note di credito, codice lotteria, collegamento POS per soluzioni software (in valutazione); prezzi diversi da quelli del team prodotto (il “completamente gratis” va confermato anche per gli scontrini emessi dal PMS). Il “già conformi” vale oggi per il documento commerciale online (bassi volumi); per ristoranti, bar e alti volumi dal nuovo regime (aprile 2027). Partner tecnologici: Invopop (già usato da Amenitiz per la fatturazione in Italia, Francia, Spagna, Portogallo e Messico) e il suo partner A-Cube.";
+const KB=["PRODOTTO: Amenitiz Cassa Fiscale Online. "+strip(V.prodotto().replace(/<\/(p|h\d|div|button)>/g,". "))].concat(
+ ["CASI DI INCASSO: "+SCEN.map(x=>x.t+": "+x.d+" Esempio: "+x.r.map(r=>r.join(" ")).join("; ")+"; "+x.tot.map(r=>r[0]+" "+r[1]).join("; ")).join(" | ")],
+ ["OFFERTA ITALIA: "+OFFER.map(o=>o[0]+" (per: "+o[1]+"; disponibilità: "+(o[2]==="oggi"?"oggi":"con il nuovo regime AdE, aprile 2027")+")").join("; ")],
+ [TIMELINE,"CONFORMITÀ: "+COMPL.map(c=>strip(c[1]+": "+c[2])).join(" | "),POSTXT],
+ ["FAQ:\n"+FAQ.map(f=>"D: "+f.q+"\nR: "+strip(f.a.replace(/<li>/g," · "))).join("\n")],
+ ["OBIEZIONI:\n"+OBJ.map(f=>"D: "+f.q+"\nR: "+f.a).join("\n")],[INTERNAL]).join("\n\n");
+const INSTR="Sei l’assistente interno di Amenitiz per i team di vendita, marketing e account management in Italia. Aiuti a capire e spiegare il prodotto fiscale italiano di Amenitiz (Cassa Fiscale Online, scontrino elettronico tramite software certificato, fattura elettronica SDI, chiusura giornaliera, POS).\nRegole:\n- Rispondi SOLO usando la BASE DI CONOSCENZA qui sotto. Se l’informazione non c’è, dillo chiaramente (\"Non è confermato nella guida\") e suggerisci di chiedere al team prodotto (Giulio Caggiano). Non inventare date, prezzi, norme o funzionalità.\n- Se la domanda tocca un punto della lista \"Da NON promettere\", avvisa esplicitamente il venditore.\n- Non presentarti come consulente fiscale: per casi specifici rimanda al commercialista del cliente.\n- Rispondi nella lingua della domanda (di default italiano), in modo breve e pratico: prima la risposta in 1–2 frasi, poi i dettagli in punti se servono. Usa **grassetto** con parsimonia e liste con \"- \". Niente titoli.\n- Se ti chiedono una risposta o un’email per il cliente, scrivila pronta da copiare, con tono cordiale e professionale, senza dati interni (es. le percentuali di fiscalizzazione).\n- Alla fine, quando utile, indica la sezione della guida dove approfondire (Panoramica, Il prodotto, Casi di incasso, Offerta Italia, Calendario AdE, POS e collegamento, Conformità, Domande frequenti, Guida interna).\n\nBASE DI CONOSCENZA:\n"+KB;
+const SUGG=["Un cliente con ristorante mi chiede se può buttare il registratore telematico. Cosa rispondo?","Spiegami come funziona l’acconto con un esempio","Scrivimi un’email per un hotel che emette fattura a tutti i clienti","Cosa non devo promettere in una demo?","Che differenza c’è tra documento commerciale online e il nuovo canale?"];
+let sample=null,hist=[],busy=null;
+const drawer=$("#drawer"),scrim=$("#scrim"),msgs=$("#msgs"),aiq=$("#aiq");
+const fmt=t=>{const L=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");let o="",inl=false;for(const l of L){const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!inl){o+="<ul>";inl=true}o+="<li>"+m[1]+"</li>"}else{if(inl){o+="</ul>";inl=false}o+=l.trim()?l+"<br>":"<br>"}}return (inl?o+"</ul>":o).replace(/(<br>){2,}/g,"<br><br>").replace(/<br>$/,"")};
+function paint(){
+ if(!hist.length){msgs.innerHTML=`<div class="m a">Ciao! Sono l’assistente della Cassa Fiscale Online. Rispondo usando solo le informazioni di questa guida. Prova con:</div><div class="sugg">${SUGG.map(q=>`<button type="button" data-s="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;return}
+ msgs.innerHTML=hist.map((m,i)=>m.role==="user"?`<div class="m u">${esc(m.content)}</div>`:`<div class="m a ${m.err?"err":""}">${m.content?fmt(m.content):'<span style="color:var(--ink3)">Sto pensando…</span>'}${m.content&&!m.err&&!(busy&&i===hist.length-1)?`<div class="tools"><button class="btn sm" type="button" data-cp="${i}"><span class="ms" aria-hidden="true" style="font-size:16px">content_copy</span>Copia</button></div>`:""}</div>`).join("");
+ msgs.scrollTop=msgs.scrollHeight;
+}
+function openAI(){drawer.classList.add("on");drawer.setAttribute("aria-hidden","false");scrim.classList.add("on");paint();setTimeout(()=>aiq.focus(),50)}
+function closeAI(){drawer.classList.remove("on");drawer.setAttribute("aria-hidden","true");scrim.classList.remove("on")}
+async function ask(text){
+ text=text.trim();if(!text||busy||!sample)return;
+ hist.push({role:"user",content:text});const ans={role:"assistant",content:""};hist.push(ans);paint();
+ const conv=hist.filter(m=>m!==ans&&!m.err).map(m=>({role:m.role,content:m.content}));
+ conv[0]={role:"user",content:INSTR+"\n\n---\nDOMANDA DEL VENDITORE:\n"+conv[0].content};
+ busy=new AbortController();$("#aisend").disabled=true;
+ try{const r=await sample(conv,{signal:busy.signal,cache:false,onText:({text})=>{ans.content=text;paint()}});ans.content=r.text||ans.content;if(r.truncated)ans.content+="\n\n(Risposta troncata: chiedi di continuare.)"}
+ catch(e){ans.err=true;ans.content=e&&e.code==="rate_limited"?"Troppe richieste in poco tempo: riprova tra qualche istante.":e&&e.code==="not_granted"?"L’assistente non è autorizzato in questa vista.":"Non sono riuscito a rispondere. Riprova."+(e&&e.text?"\n\n"+e.text:"")}
+ busy=null;$("#aisend").disabled=false;paint();
+}
+$("#aiopen").addEventListener("click",openAI);
+$("#aiclose").addEventListener("click",closeAI);
+scrim.addEventListener("click",closeAI);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("on"))closeAI()});
+$("#ainew").addEventListener("click",()=>{if(busy)busy.abort();hist=[];paint()});
+$("#aiform").addEventListener("submit",e=>{e.preventDefault();const v=aiq.value;aiq.value="";aiq.style.height="";ask(v)});
+aiq.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#aiform").requestSubmit()}});
+aiq.addEventListener("input",()=>{aiq.style.height="auto";aiq.style.height=Math.min(aiq.scrollHeight,140)+"px"});
+msgs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s)ask(b.dataset.s);if(b.dataset.cp)copy(hist[+b.dataset.cp].content.replace(/\*\*/g,""))});
+try{window.claude?.use?.("sample").then(s=>{if(s){sample=s;document.documentElement.classList.add("ai")}}).catch(()=>{})}catch(e){}
+try{document.fonts.load('20px "Material Symbols Outlined"',"home").then(f=>{if(f.length)document.documentElement.classList.add("ic")}).catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
